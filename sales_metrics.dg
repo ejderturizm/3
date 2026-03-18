@@ -1,0 +1,24 @@
+atanan = input.Satis_Sorumlu.toString();
+if(atanan != "")
+{
+	for each  s in saticilar[isim == atanan]
+	{
+		toplam_talep = 0;
+		toplam_satilan = 0;
+		for each  k in online_talepler[Satis_Sorumlu == atanan]
+		{
+			toplam_talep = toplam_talep + 1;
+			if(k.talep_durumu == "kayit alindi")
+			{
+				toplam_satilan = toplam_satilan + 1;
+			}
+		}
+		puan = 0;
+		if(toplam_talep > 0)
+		{
+			puan = (toplam_satilan * 100) / toplam_talep;
+		}
+		s.kayit_aldigi=toplam_satilan;
+		s.performans_puani=puan;
+	}
+}
