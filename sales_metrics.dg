@@ -8,7 +8,7 @@ if(atanan != "")
 		for each  k in online_talepler[Satis_Sorumlu == atanan]
 		{
 			toplam_talep = toplam_talep + 1;
-			if(k.talep_durumu == "kayit alindi")
+			if(k.talep_durumu == "Kayıt Alındı" || k.talep_durumu == "kayit alindi")
 			{
 				toplam_satilan = toplam_satilan + 1;
 			}
